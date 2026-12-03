@@ -1,8 +1,22 @@
 {
   "schema": 1,
   "repo": "306gapps/306gapps-assets",
-  "updated": "2026-11-29T14:26:32Z",
+  "updated": "2026-12-03T07:36:20Z",
   "releases": [
+    {
+      "id": "a17-cp4a.261205.008.b2",
+      "android": {
+        "api": 37,
+        "version": "17",
+        "codename": "CinnamonBun"
+      },
+      "device": "kodiak",
+      "build": "CP4A.261205.008.B2",
+      "branch": "a17",
+      "created": "2026-12-03T07:33:34Z",
+      "manifest": "https://raw.githubusercontent.com/306gapps/306gapps-assets/a17/releases/a17-cp4a.261205.008.b2/manifest.json",
+      "asset_base": "https://github.com/306gapps/306gapps-assets/releases/download/a17-cp4a.261205.008.b2"
+    },
     {
       "id": "a17-cp4a.261105.040.d1",
       "android": {
@@ -106,7 +120,6 @@
       }
     }
   },
-  "mirror_base": "https://gapps.assets.306bobbyandroid.download",
   "flavors": [
     {
       "id": "microg-0.3.18.252432-025e0b58",
@@ -123,5 +136,6 @@
       "manifest": "https://raw.githubusercontent.com/306gapps/306gapps-assets/microg/releases/microg-0.3.18.252432-025e0b58/manifest.json",
       "asset_base": "https://github.com/306gapps/306gapps-assets/releases/download/microg"
     }
-  ]
+  ],
+  "mirror_base": "https://gapps.assets.306bobbyandroid.download"
 }
