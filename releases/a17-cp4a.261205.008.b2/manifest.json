@@ -11,11 +11,20 @@
       "device": "kodiak",
       "build": "CP4A.261205.008.B2",
       "image": "https://dl.google.com/dl/android/aosp/kodiak-ota-cp4a.261205.008.b2-4324ca0e.zip",
-      "sha256": "4324ca0e20fd001e961e5addb57073422fa4107bab25fffee9bc70a7f475e774"
+      "sha256": "4324ca0e20fd001e961e5addb57073422fa4107bab25fffee9bc70a7f475e774",
+      "donor": {
+        "device": "bluejay",
+        "build": "CP4A.261205.008.B2",
+        "image": "https://dl.google.com/dl/android/aosp/bluejay-ota-cp4a.261205.008.b2-c3a195de.zip",
+        "sha256": "c3a195dedf5b32081e19a9dad9894f399c0022f82b84b2bbbc9fad4920937705",
+        "files": [
+          "product/apex/com.google.android.gmssystem*.apex"
+        ]
+      }
     },
-    "created": "2026-12-03T07:33:34Z",
+    "created": "2026-12-08T09:22:40Z",
     "asset_base": "https://github.com/306gapps/306gapps-assets/releases/download/a17-cp4a.261205.008.b2",
-    "definitions": "40f59fe56876d72cbc492762ef7ed777a5d3ab9276822e946a1b0dae9ef62837"
+    "definitions": "bf6d2f1cbd2c95d78670925254554742a579948cf731b6fb3b69b94e2b914a87"
   },
   "groups": [
     {
@@ -437,12 +446,12 @@
       "files": [
         {
           "path": "product/apex/com.google.android.gmssystem.prodvic.apex",
-          "asset": "615f02e9ff5c7450-com.google.android.gmssystem.prodvic.apex.gz",
-          "sha256": "615f02e9ff5c74502041f764557a70be9c5585526808e56800787be002b7a65d",
-          "size": 151199744,
+          "asset": "05d2931355048897-com.google.android.gmssystem.prodvic.apex.gz",
+          "sha256": "05d2931355048897943ce67ef0d77a57a8344fdee7b69b6a184a5a3abb506491",
+          "size": 152711168,
           "encoding": "gzip",
-          "asset_sha256": "99dae7af4fe4c8204fc1007dcc3a5fc060ec9a5e21d0a498084db4db580176aa",
-          "asset_size": 123081615,
+          "asset_sha256": "797e2d1d4176d3dd6b7494b4fc47af9bf648fb51f0d458158a6195ecd918c2fa",
+          "asset_size": 124325523,
           "mode": "0644",
           "context": "",
           "kind": "etc"
