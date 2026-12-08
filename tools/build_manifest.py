@@ -830,6 +830,20 @@ def build(args) -> int:
         print(f"warning: {line}", file=sys.stderr)
 
     release_id = args.release or f"a{android['version']}-{args.build.lower()}"
+    source = {
+        "device": args.device,
+        "build": args.build,
+        "image": args.image_url,
+        "sha256": args.image_sha256,
+    }
+    if args.donor_device:
+        source["donor"] = {
+            "device": args.donor_device,
+            "build": args.donor_build,
+            "image": args.donor_image_url,
+            "sha256": args.donor_image_sha256,
+            "files": (android.get("donor") or {}).get("files", []),
+        }
     manifest = {
         "schema": SCHEMA,
         "release": {
@@ -839,12 +853,7 @@ def build(args) -> int:
                 "version": str(android["version"]),
                 "codename": android.get("codename", ""),
             },
-            "source": {
-                "device": args.device,
-                "build": args.build,
-                "image": args.image_url,
-                "sha256": args.image_sha256,
-            },
+            "source": source,
             "created": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "asset_base": args.asset_base,
             # Catches a release built before a later edit to packages/aN.yaml.
@@ -908,6 +917,11 @@ def main() -> int:
     p.add_argument("--release", default="", help="release id (default: a<ver>-<build>)")
     p.add_argument("--image-url", default="")
     p.add_argument("--image-sha256", default="")
+    p.add_argument("--donor-device", default="",
+                   help="device whose files were grafted into the tree")
+    p.add_argument("--donor-build", default="")
+    p.add_argument("--donor-image-url", default="")
+    p.add_argument("--donor-image-sha256", default="")
     p.add_argument("--asset-base", default="", help="URL prefix the payloads publish under")
     p.add_argument("--report", default="", help="write the unclaimed file list here")
     p.add_argument("--strict", action="store_true",

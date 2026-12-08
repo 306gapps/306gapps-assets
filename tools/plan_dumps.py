@@ -13,6 +13,7 @@ from pathlib import Path
 
 import yaml
 
+from graft import donor_of, partitions_of
 from pixel import fetch, newest, parse
 
 DEFS = re.compile(r"^a(\d+)\.yaml$")
@@ -85,6 +86,16 @@ def main() -> int:
         if not build:
             print(f"  a{major}: no generic build listed", file=sys.stderr)
             continue
+        donor = donor_of(versions[major])
+        donor_build = None
+        if donor:
+            donor_build = newest(builds, device=donor["device"], major=major)
+            if not donor_build:
+                # Dumping without it would publish the files the donor exists
+                # to replace.
+                print(f"  a{major}: donor {donor['device']} has no build listed, "
+                      f"skipping", file=sys.stderr)
+                continue
         release_id = f"a{major}-{build.build_id.lower()}"
         needed = args.force or release_id not in have
         state = "needs dump" if needed else "up to date"
@@ -100,6 +111,14 @@ def main() -> int:
                 "url": build.url,
                 "sha256": build.sha256,
                 "defs": str(versions[major]),
+                # Empty strings rather than absent keys: an Actions matrix
+                # needs the same shape on every row.
+                "donor_device": donor_build.device if donor_build else "",
+                "donor_build_id": donor_build.build_id if donor_build else "",
+                "donor_url": donor_build.url if donor_build else "",
+                "donor_sha256": donor_build.sha256 if donor_build else "",
+                "donor_partitions":
+                    ",".join(partitions_of(donor["files"])) if donor_build else "",
             })
 
     print(json.dumps(plan, indent=2))

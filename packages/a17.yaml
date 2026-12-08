@@ -8,6 +8,14 @@ android:
   # Dumped from the Pro XL of the generation: the a-series and base models
   # leave out hardware-gated apps such as the digital car key service.
   device: kodiak
+  # Every Pixel from the 7 on is 64-bit only and its gmssystem apex carries no
+  # armeabi-v7a libs. PackageManager refuses a multiArch app that lacks an ABI
+  # the device runs natively, so on a 32+64-bit phone GMS never installs. The
+  # 6a is the oldest device on the current branch and still gets both ABIs.
+  donor:
+    device: bluejay
+    files:
+      - product/apex/com.google.android.gmssystem*.apex
   api: 37
   version: "17"
   codename: CinnamonBun

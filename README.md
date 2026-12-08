@@ -35,6 +35,14 @@ and `priv-app/PrebuiltGmsCore/` holds only the Chimera modules. Older releases
 ship it as an apk. Every definition file carries both globs, so whichever the
 dump actually contains is what gets claimed.
 
+Every Pixel from the 7 on is 64-bit only, and from CP4A.261105 its apex carries
+no `armeabi-v7a` libs. PackageManager will not install a multiArch app that
+lacks an ABI the device runs natively, so that apex leaves a 32+64-bit phone
+without GMS. `packages/a17.yaml` therefore names a **donor** under
+`android.donor`: the dump also pulls the Pixel 6a's OTA and `tools/graft.py`
+swaps its apex in before the manifest is built. The manifest records the donor
+under `release.source.donor`.
+
 ## Layout
 
 The payloads do **not** live in git. A full gapps set is roughly a gigabyte per

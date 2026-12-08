@@ -126,6 +126,20 @@ jobs:
           rm -rf work/images work/payload.bin work/ota.zip
           df -h /
 
+      - name: Graft the donor device's files
+        if: matrix.donor_url != ''
+        run: |
+          python3 tools/extract.py \
+            --url "${{ matrix.donor_url }}" \
+            --sha256 "${{ matrix.donor_sha256 }}" \
+            --partitions "${{ matrix.donor_partitions }}" \
+            --work work/donor --tree work/donor/tree --reclaim
+          python3 tools/graft.py \
+            --packages "packages/a${{ matrix.major }}.yaml" \
+            --tree work/tree --donor-tree work/donor/tree
+          rm -rf work/donor
+          df -h /
+
       - name: Check the dump matches the definitions
         run: |
           DEFS="packages/a${{ matrix.major }}.yaml"
@@ -151,6 +165,10 @@ jobs:
             --build "${{ matrix.build_id }}" \
             --image-url "${{ matrix.url }}" \
             --image-sha256 "${{ matrix.sha256 }}" \
+            --donor-device "${{ matrix.donor_device }}" \
+            --donor-build "${{ matrix.donor_build_id }}" \
+            --donor-image-url "${{ matrix.donor_url }}" \
+            --donor-image-sha256 "${{ matrix.donor_sha256 }}" \
             --asset-base "https://github.com/${{ github.repository }}/releases/download/${{ matrix.release_id }}" \
             --report "../out/releases/${{ matrix.release_id }}/unclaimed.txt"
 
@@ -168,12 +186,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE: ${{ matrix.release_id }}
+          DONOR_NOTE: ${{ matrix.donor_url && format(' -- with files from {0} {1}, {2}', matrix.donor_device, matrix.donor_build_id, matrix.donor_url) || '' }}
         run: |
           gh release create "$RELEASE" \
             --title "$RELEASE" \
             --notes "Dumped from ${{ matrix.device }} (${{ matrix.model }}) ${{ matrix.build_id }}.
 
-          Source: ${{ matrix.url }}" \
+          Source: ${{ matrix.url }}$DONOR_NOTE" \
             || echo "release exists, uploading into it"
 
           # Content-addressed names mean an asset already on the release is
