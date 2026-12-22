@@ -2,6 +2,11 @@
   "schema": 1,
   "entries": [
     {
+      "date": "2026-12-22",
+      "title": "microG 0.3.19.252432",
+      "body": "The microG release now carries microG 0.3.19.252432, up from 0.3.18.252432."
+    },
+    {
       "date": "2026-11-25",
       "title": "microG 0.3.18.252432",
       "body": "The microG release now carries microG 0.3.18.252432."
