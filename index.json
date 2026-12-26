@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "306gapps/306gapps-assets",
-  "updated": "2026-12-22T12:52:15Z",
+  "updated": "2026-12-26T11:49:22Z",
   "releases": [
     {
       "id": "a17-cp4a.261205.008.b2",
@@ -122,7 +122,7 @@
   },
   "flavors": [
     {
-      "id": "microg-0.3.19.252432-d327b55d",
+      "id": "microg-0.3.19.252432-4148f57d",
       "flavor": "microg",
       "android": {
         "api": 33,
@@ -132,8 +132,8 @@
       "device": "",
       "build": "0.3.19.252432",
       "branch": "microg",
-      "created": "2026-12-22T12:50:35Z",
-      "manifest": "https://raw.githubusercontent.com/306gapps/306gapps-assets/microg/releases/microg-0.3.19.252432-d327b55d/manifest.json",
+      "created": "2026-12-26T11:47:51Z",
+      "manifest": "https://raw.githubusercontent.com/306gapps/306gapps-assets/microg/releases/microg-0.3.19.252432-4148f57d/manifest.json",
       "asset_base": "https://github.com/306gapps/306gapps-assets/releases/download/microg"
     }
   ],
